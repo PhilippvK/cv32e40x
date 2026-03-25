@@ -166,9 +166,17 @@ module cv32e40x_core import cv32e40x_pkg::*;
 
   // expose instruction currently in wb to verilator model
 
-  logic [31:0] instruction_wb /* verilator public */;
+  logic [31:0] instruction_if /* verilator public */;
+  assign instruction_if = if_id_pipe.instr.bus_resp.rdata;
 
+  logic [31:0] instruction_wb /* verilator public */;
   assign instruction_wb = ex_wb_pipe.instr.bus_resp.rdata;
+
+  logic [31:0] instruction_wb_pc /* verilator public */;
+  assign instruction_wb_pc = ex_wb_pipe.pc;
+
+  logic [31:0] instruction_ex_pc /* verilator public */;
+  assign instruction_ex_pc = id_ex_pipe.pc;
 
   // IF/ID pipeline
   if_id_pipe_t if_id_pipe;
